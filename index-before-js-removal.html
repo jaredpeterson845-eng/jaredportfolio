@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Peterson | IT Student & Aspiring Full-Stack Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            fbcanvas: '#f0f2f5',
+            fbcard: '#ffffff',
+            fbblue: '#1877f2',
+            fbbluehover: '#166fe5',
+            fbsoft: '#e7f3ff',
+            fbink: '#1c1e21',
+            fbmuted: '#65676b',
+            fbborder: '#dadde1',
+            completedbg: '#e6f4ea',
+            completedtext: '#137333',
+            completedborder: '#a8dab5',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      background-color: #f0f2f5;
+      color: #1c1e21;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: rgba(24, 119, 242, 0.16);
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeSlideIn 0.28s ease-out forwards;
+    }
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fb-card {
+      background-color: #ffffff;
+      border: 1px solid #dadde1;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-link.active {
+      color: #1877f2;
+      position: relative;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background-color: #1877f2;
+      border-radius: 999px;
+    }
+
+    /* Circular profile image with soft radial fade into the card */
+    .circular-fade-frame {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: radial-gradient(circle, #ffffff 55%, #f0f2f5 100%);
+      box-shadow: 0 8px 24px rgba(24, 119, 242, 0.14), 0 0 0 4px rgba(24, 119, 242, 0.14);
+    }
+
+    @media (min-width: 640px) {
+      .circular-fade-frame {
+        width: 260px;
+        height: 260px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .circular-fade-frame {
+        width: 290px;
+        height: 290px;
+      }
+    }
+
+    .circular-fade-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 58%, rgba(0, 0, 0, 0.55) 80%, rgba(0, 0, 0, 0.08) 100%);
+      mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 58%, rgba(0, 0, 0, 0.55) 80%, rgba(0, 0, 0, 0.08) 100%);
+      transition: transform 0.35s ease;
+    }
+
+    .circular-fade-frame:hover .circular-fade-img {
+      transform: scale(1.03);
+    }
+
+    .circular-fade-vignette {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0) 56%, rgba(240, 242, 245, 0.45) 84%, rgba(240, 242, 245, 0.88) 100%);
+    }
+
+    .drawer-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="bg-fbcanvas text-fbink min-h-screen flex flex-col justify-between selection:bg-fbblue/15 selection:text-fbblue">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-fbborder shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-2">
+      <!-- Name at the top -->
+      <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
+        <span class="w-9 h-9 rounded-full bg-fbblue flex items-center justify-center text-white font-bold text-lg shadow-sm group-hover:bg-fbbluehover transition">
+          P
+        </span>
+        <span class="text-lg sm:text-xl font-extrabold tracking-tight text-fbink group-hover:text-fbblue transition">
+          Peterson
+        </span>
+      </a>
+
+      <!-- Desktop Page Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-fbmuted" aria-label="Primary Navigation">
+        <a href="#home" data-nav="home" onclick="navigateTo('home'); return false;" class="nav-link active hover:text-fbblue transition py-1">Home</a>
+        <a href="#about" data-nav="about" onclick="navigateTo('about'); return false;" class="nav-link hover:text-fbblue transition py-1">About</a>
+        <a href="#skills" data-nav="skills" onclick="navigateTo('skills'); return false;" class="nav-link hover:text-fbblue transition py-1">Skills</a>
+        <a href="#projects" data-nav="projects" onclick="navigateTo('projects'); return false;" class="nav-link hover:text-fbblue transition py-1">Projects</a>
+        <a href="#contact" data-nav="contact" onclick="navigateTo('contact'); return false;" class="nav-link hover:text-fbblue transition py-1">Contact</a>
+      </nav>
+
+      <!-- Mobile Quick Contact & Hamburger Menu Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="navigateTo('contact')" class="md:hidden px-3 py-1.5 rounded-lg bg-fbsoft text-fbblue font-semibold text-xs hover:bg-blue-100 transition cursor-pointer">
+          Contact
+        </button>
+        <button id="hamburgerBtn" onclick="toggleMenu(true)" aria-label="Open Navigation Menu" class="p-2 rounded-lg bg-fbcanvas hover:bg-gray-200 border border-fbborder text-fbink transition focus:outline-none cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HAMBURGER SLIDE-OVER MENU (Home, Skills, About, Projects, Contact) -->
+  <div id="mobileMenuOverlay" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <div id="mobileBackdrop" onclick="toggleMenu(false)" class="drawer-backdrop fixed inset-0 bg-black/45 opacity-0"></div>
+    <aside id="mobileDrawer" class="drawer-panel fixed top-0 right-0 h-full w-72 max-w-[85vw] bg-white border-l border-fbborder shadow-2xl p-5 flex flex-col justify-between translate-x-full">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-fbborder">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-fbblue flex items-center justify-center text-white font-bold">P</span>
+            <span class="font-bold text-base text-fbink">Peterson</span>
+          </div>
+          <button onclick="toggleMenu(false)" aria-label="Close Menu" class="p-2 rounded-lg text-fbmuted hover:text-fbink hover:bg-fbcanvas transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <p class="text-xs font-semibold uppercase tracking-wider text-fbmuted mt-5 mb-2.5">Menu</p>
+        <nav class="flex flex-col gap-1.5">
+          <button onclick="navigateTo('home'); toggleMenu(false);" data-drawer-nav="home" class="drawer-link flex items-center justify-between w-full px-4 py-3 rounded-lg text-left font-semibold text-sm text-fbblue bg-fbsoft transition cursor-pointer">
+            <span>Home</span>
+            <span class="text-xs font-mono opacity-70">01</span>
+          </button>
+          <button onclick="navigateTo('skills'); toggleMenu(false);" data-drawer-nav="skills" class="drawer-link flex items-center justify-between w-full px-4 py-3 rounded-lg text-left font-semibold text-sm text-fbink hover:bg-fbcanvas transition cursor-pointer">
+            <span>Skills</span>
+            <span class="text-xs font-mono text-fbmuted">02</span>
+          </button>
+          <button onclick="navigateTo('about'); toggleMenu(false);" data-drawer-nav="about" class="drawer-link flex items-center justify-between w-full px-4 py-3 rounded-lg text-left font-semibold text-sm text-fbink hover:bg-fbcanvas transition cursor-pointer">
+            <span>About</span>
+            <span class="text-xs font-mono text-fbmuted">03</span>
+          </button>
+          <button onclick="navigateTo('projects'); toggleMenu(false);" data-drawer-nav="projects" class="drawer-link flex items-center justify-between w-full px-4 py-3 rounded-lg text-left font-semibold text-sm text-fbink hover:bg-fbcanvas transition cursor-pointer">
+            <span>Projects</span>
+            <span class="text-xs font-mono text-fbmuted">04</span>
+          </button>
+          <button onclick="navigateTo('contact'); toggleMenu(false);" data-drawer-nav="contact" class="drawer-link flex items-center justify-between w-full px-4 py-3 rounded-lg text-left font-semibold text-sm text-fbink hover:bg-fbcanvas transition cursor-pointer">
+            <span>Contact</span>
+            <span class="text-xs font-mono text-fbmuted">05</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-fbborder space-y-2">
+        <p class="text-xs font-semibold text-fbmuted">Direct Profiles</p>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="https://github.com/jaredpeterson845-eng" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-lg bg-fbcanvas hover:bg-gray-200 border border-fbborder text-center text-xs font-semibold text-fbink transition">
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/peterson-jared-040182452" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-lg bg-fbsoft hover:bg-blue-100 text-center text-xs font-semibold text-fbblue transition">
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MAIN CONTENT AREA (Designed for Portrait Mobile & Desktop Without Horizontal Overflow) -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-12">
+
+    <!-- =========================================================
+         PAGE 1: HOME
+    ========================================================== -->
+    <section id="page-home" class="page-section active">
+      <div class="fb-card rounded-2xl p-5 sm:p-8 lg:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start lg:items-center">
+
+          <!-- Left Content Column -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fbsoft text-fbblue text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-fbblue"></span>
+              <span>IT Student &amp; Developer</span>
+            </div>
+
+            <div class="space-y-2">
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-fbink leading-tight">
+                Hello, I'm Peterson
+              </h1>
+              <p class="text-base sm:text-lg font-semibold text-fbblue">
+                IT Student | Aspiring Full-Stack Developer
+              </p>
+            </div>
+
+            <p class="text-fbmuted text-sm sm:text-base leading-relaxed">
+              I'm an IT student passionate about technology, software development and building digital solutions that solve real-world problems.
+            </p>
+
+            <!-- 3 Main Action Buttons -->
+            <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
+              <button onclick="navigateTo('projects')" class="w-full sm:w-auto px-5 py-3 rounded-lg bg-fbblue hover:bg-fbbluehover text-white font-semibold text-sm shadow-sm transition cursor-pointer text-center">
+                View My Projects
+              </button>
+
+              <button onclick="navigateTo('contact')" class="w-full sm:w-auto px-5 py-3 rounded-lg bg-fbsoft hover:bg-blue-100 text-fbblue font-semibold text-sm transition cursor-pointer text-center">
+                Contact Me
+              </button>
+
+              <a href="https://github.com/jaredpeterson845-eng" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-fbcanvas hover:bg-gray-200 text-fbink border border-fbborder font-semibold text-sm transition">
+                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                </svg>
+                <span>Visit My GitHub</span>
+              </a>
+            </div>
+
+            <!-- "Let's Talk" Prompt for Visitors with a Project on Their Mind -->
+            <div class="pt-3 border-t border-fbborder flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p class="text-xs sm:text-sm text-fbmuted font-medium">
+                Have a project on your mind? Let's build something practical together.
+              </p>
+              <button
+                type="button"
+                onclick="navigateTo('contact')"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-fbsoft text-fbblue border border-fbblue/35 font-bold text-xs sm:text-sm transition cursor-pointer shrink-0"
+              >
+                <span>Let's Talk</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Circular Faded Profile Picture Positioned at Right -->
+          <div class="lg:col-span-5 flex flex-col items-center lg:items-end justify-start">
+            <div class="flex flex-col items-center">
+              <div class="circular-fade-frame group">
+              <img
+  id="profilePreview"
+  src="profile-cropped.jpg"
+  alt="Peterson - IT Student & Aspiring Full-Stack Developer"
+  class="circular-fade-img"
+  onerror="this.style.display='none'; document.getElementById('photoFallback').classList.remove('hidden');"
+/>
+                <div class="circular-fade-vignette"></div>
+
+                <div id="photoFallback" class="hidden absolute inset-0 flex-col items-center justify-center p-5 text-center bg-fbsoft">
+                  <p class="text-sm font-bold text-fbink">Peterson</p>
+                  <p class="text-xs text-fbmuted mt-1">Save <code class="text-fbblue">profile-cropped.jpg</code> beside <code class="text-fbblue">index.html</code></p>
+                </div>
+              </div>
+
+              
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Technologies Section (All Completed) -->
+      <div class="mt-6 sm:mt-8 fb-card rounded-2xl p-5 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-fbblue mb-1">Technical Foundation</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-fbink">Technologies I Am Learning</h2>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-completedbg text-completedtext border border-completedborder self-start sm:self-auto">
+            ✓ All Core Technologies Completed
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
+          <!-- HTML5 (Completed) -->
+          <div class="rounded-xl p-4 bg-fbcanvas border border-fbborder hover:border-fbblue transition">
+            <div class="w-10 h-10 rounded-lg bg-white border border-fbborder flex items-center justify-center mb-3 text-orange-600">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-fbink text-sm sm:text-base">HTML5</h3>
+            <span class="inline-block mt-2 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-completedbg text-completedtext border border-completedborder">
+              ✓ Completed
+            </span>
+          </div>
+
+          <!-- CSS3 (Completed) -->
+          <div class="rounded-xl p-4 bg-fbcanvas border border-fbborder hover:border-fbblue transition">
+            <div class="w-10 h-10 rounded-lg bg-white border border-fbborder flex items-center justify-center mb-3 text-blue-600">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-fbink text-sm sm:text-base">CSS3</h3>
+            <span class="inline-block mt-2 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-completedbg text-completedtext border border-completedborder">
+              ✓ Completed
+            </span>
+          </div>
+
+          <!-- JavaScript (Completed) -->
+          <div class="rounded-xl p-4 bg-fbcanvas border border-fbborder hover:border-fbblue transition">
+            <div class="w-10 h-10 rounded-lg bg-white border border-fbborder flex items-center justify-center mb-3 text-amber-500">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-fbink text-sm sm:text-base">JavaScript</h3>
+            <span class="inline-block mt-2 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-completedbg text-completedtext border border-completedborder">
+              ✓ Completed
+            </span>
+          </div>
+
+          <!-- Python (Completed) -->
+          <div class="rounded-xl p-4 bg-fbcanvas border border-fbborder hover:border-fbblue transition">
+            <div class="w-10 h-10 rounded-lg bg-white border border-fbborder flex items-center justify-center mb-3 text-fbblue">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.42 3.35-3.42h5.766s3.24.052 3.24-3.148V3.202S18.28 0 11.914 0zM8.708 1.85c.578 0 1.046.47 1.046 1.052 0 .581-.468 1.051-1.046 1.051-.579 0-1.046-.47-1.046-1.051 0-.582.467-1.052 1.046-1.052zm3.378 22.15c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121s3.9.445 3.9-5.735c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.42-3.35 3.42H9.451s-3.24-.052-3.24 3.148v5.292S5.72 24 12.086 24zm3.206-1.85c-.578 0-1.046-.47-1.046-1.052 0-.581.468-1.051 1.046-1.051.579 0 1.046.47 1.046 1.051 0 .582-.467 1.052-1.046 1.052z"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-fbink text-sm sm:text-base">Python</h3>
+            <span class="inline-block mt-2 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-completedbg text-completedtext border border-completedborder">
+              ✓ Completed
+            </span>
+          </div>
+
+          <!-- C Programming (Completed) -->
+          <div class="rounded-xl p-4 bg-fbcanvas border border-fbborder hover:border-fbblue transition sm:col-span-1">
+            <div class="w-10 h-10 rounded-lg bg-white border border-fbborder flex items-center justify-center mb-3 text-fbblue font-mono font-extrabold text-base">
+              C
+            </div>
+            <h3 class="font-bold text-fbink text-sm sm:text-base">C Programming</h3>
+            <span class="inline-block mt-2 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-completedbg text-completedtext border border-completedborder">
+              ✓ Completed
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 2: ABOUT (4 Paragraphs)
+    ========================================================== -->
+    <section id="page-about" class="page-section">
+      <div class="max-w-4xl mx-auto">
+        <div class="fb-card rounded-2xl p-5 sm:p-8 mb-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-fbblue mb-1">Background &amp; Vision</p>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-fbink">About Me</h1>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Paragraph 1: About Me -->
+          <article class="fb-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="w-7 h-7 rounded-full bg-fbsoft text-fbblue font-mono text-xs font-bold flex items-center justify-center">01</span>
+              <h2 class="text-lg font-bold text-fbink">About Me</h2>
+            </div>
+            <p class="text-fbmuted text-sm sm:text-base leading-relaxed">
+              I am Peterson, a dedicated Information Technology student with a deep curiosity for how software systems work from the ground up. I enjoy turning practical ideas into clean, reliable, and user-friendly digital applications that create genuine value for people and organizations.
+            </p>
+          </article>
+
+          <!-- Paragraph 2: Who I Am -->
+          <article class="fb-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="w-7 h-7 rounded-full bg-fbsoft text-fbblue font-mono text-xs font-bold flex items-center justify-center">02</span>
+              <h2 class="text-lg font-bold text-fbink">Who I Am</h2>
+            </div>
+            <p class="text-fbmuted text-sm sm:text-base leading-relaxed">
+              I am a disciplined problem-solver, continuous learner, and detail-oriented builder who thrives on structured logic and creative design. Whether debugging low-level code or crafting responsive web interfaces, I approach every challenge with patience, integrity, and a growth mindset.
+            </p>
+          </article>
+
+          <!-- Paragraph 3: My Journey -->
+          <article class="fb-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="w-7 h-7 rounded-full bg-fbsoft text-fbblue font-mono text-xs font-bold flex items-center justify-center">03</span>
+              <h2 class="text-lg font-bold text-fbink">My Journey</h2>
+            </div>
+            <p class="text-fbmuted text-sm sm:text-base leading-relaxed">
+              My programming journey began with mastering the core foundations of structured programming in C, where I learned memory logic, algorithms, and problem decomposition. Building on that solid base, I expanded into modern web technologies including HTML5, CSS3, JavaScript, and Python to bring interactive software to the browser.
+            </p>
+          </article>
+
+          <!-- Paragraph 4: My Goals to Become a Full-Stack Developer -->
+          <article class="fb-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="w-7 h-7 rounded-full bg-fbsoft text-fbblue font-mono text-xs font-bold flex items-center justify-center">04</span>
+              <h2 class="text-lg font-bold text-fbink">My Goals to Become a Full-Stack Developer</h2>
+            </div>
+            <p class="text-fbmuted text-sm sm:text-base leading-relaxed">
+              My primary goal is to become a well-rounded Full-Stack Developer capable of architecting both intuitive front-end interfaces and scalable back-end systems with databases and APIs. I am actively building real-world projects—such as e-commerce platforms and management systems—to sharpen my end-to-end engineering skills.
+            </p>
+          </article>
+        </div>
+
+        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+          <button onclick="navigateTo('skills')" class="w-full sm:w-auto px-5 py-3 rounded-lg bg-fbblue hover:bg-fbbluehover text-white font-semibold text-sm transition cursor-pointer">
+            Explore My Technical Skills →
+          </button>
+          <button onclick="navigateTo('projects')" class="w-full sm:w-auto px-5 py-3 rounded-lg bg-white hover:bg-gray-50 text-fbink border border-fbborder font-semibold text-sm transition cursor-pointer">
+            See My Projects →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3: SKILLS (All Completed)
+    ========================================================== -->
+    <section id="page-skills" class="page-section">
+      <div class="max-w-5xl mx-auto">
+        <div class="fb-card rounded-2xl p-5 sm:p-8 mb-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-fbblue mb-1">Core Competencies</p>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-fbink mb-2.5">My Technical Skills</h1>
+          <p class="text-fbmuted text-sm sm:text-base leading-relaxed">
+            Here are the programming languages, web technologies, and version control tools I have completed to build modern software.<br />
+            Each skill below is marked completed and actively applied in coursework, coding exercises, and personal projects.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- HTML5 -->
+          <div class="fb-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-fbcanvas border border-fbborder flex items-center justify-center text-orange-600">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/>
+                </svg>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-completedbg text-completedtext border border-completedborder">✓ Completed</span>
+            </div>
+            <h2 class="text-lg font-bold text-fbink mb-1.5">HTML5</h2>
+            <p class="text-sm text-fbmuted leading-relaxed">
+              Semantic markup, accessible document structure, SEO-friendly layouts, and clean web forms.
+            </p>
+          </div>
+
+          <!-- CSS3 -->
+          <div class="fb-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-fbcanvas border border-fbborder flex items-center justify-center text-blue-600">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z"/>
+                </svg>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-completedbg text-completedtext border border-completedborder">✓ Completed</span>
+            </div>
+            <h2 class="text-lg font-bold text-fbink mb-1.5">CSS3</h2>
+            <p class="text-sm text-fbmuted leading-relaxed">
+              Responsive Flexbox and Grid layouts, modern animations, custom styling, and mobile-first design.
+            </p>
+          </div>
+
+          <!-- JavaScript -->
+          <div class="fb-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-fbcanvas border border-fbborder flex items-center justify-center text-amber-500">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/>
+                </svg>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-completedbg text-completedtext border border-completedborder">✓ Completed</span>
+            </div>
+            <h2 class="text-lg font-bold text-fbink mb-1.5">JavaScript</h2>
+            <p class="text-sm text-fbmuted leading-relaxed">
+              DOM manipulation, event-driven programming, ES6+ syntax, and dynamic client-side logic.
+            </p>
+          </div>
+
+          <!-- Python -->
+          <div class="fb-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-fbcanvas border border-fbborder flex items-center justify-center text-fbblue">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.42 3.35-3.42h5.766s3.24.052 3.24-3.148V3.202S18.28 0 11.914 0zM8.708 1.85c.578 0 1.046.47 1.046 1.052 0 .581-.468 1.051-1.046 1.051-.579 0-1.046-.47-1.046-1.051 0-.582.467-1.052 1.046-1.052zm3.378 22.15c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121s3.9.445 3.9-5.735c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.42-3.35 3.42H9.451s-3.24-.052-3.24 3.148v5.292S5.72 24 12.086 24zm3.206-1.85c-.578 0-1.046-.47-1.046-1.052 0-.581.468-1.051 1.046-1.051.579 0 1.046.47 1.046 1.051 0 .582-.467 1.052-1.046 1.052z"/>
+                </svg>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-completedbg text-completedtext border border-completedborder">✓ Completed</span>
+            </div>
+            <h2 class="text-lg font-bold text-fbink mb-1.5">Python</h2>
+            <p class="text-sm text-fbmuted leading-relaxed">
+              Clean scripting, automation, data structures, and foundational backend web development.
+            </p>
+          </div>
+
+          <!-- C Programming -->
+          <div class="fb-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-fbcanvas border border-fbborder flex items-center justify-center text-fbblue font-mono font-extrabold text-lg">
+                C
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-completedbg text-completedtext border border-completedborder">✓ Completed</span>
+            </div>
+            <h2 class="text-lg font-bold text-fbink mb-1.5">C Programming</h2>
+            <p class="text-sm text-fbmuted leading-relaxed">
+              Structured programming, functions, arrays, pointers, control flow, and algorithmic problem solving.
+            </p>
+          </div>
+
+          <!-- Git & GitHub -->
+          <div class="fb-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-fbcanvas border border-fbborder flex items-center justify-center text-fbink">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                </svg>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-completedbg text-completedtext border border-completedborder">✓ Completed</span>
+            </div>
+            <h2 class="text-lg font-bold text-fbink mb-1.5">Git &amp; GitHub</h2>
+            <p class="text-sm text-fbmuted leading-relaxed">
+              Repository management, branching, commit workflows, code hosting, and open-source collaboration.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 4: PROJECTS
+    ========================================================== -->
+    <section id="page-projects" class="page-section">
+      <div class="max-w-5xl mx-auto">
+        <div class="fb-card rounded-2xl p-5 sm:p-8 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-wider text-fbblue mb-1">Portfolio Showcase</p>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-fbink mb-2">My Projects</h1>
+            <p class="text-fbmuted text-sm sm:text-base leading-relaxed">
+              A showcase of software applications I have completed alongside full-stack systems currently planned in my development roadmap.<br />
+              Each project reflects my growth in structured logic, responsive interfaces, and practical problem solving.
+            </p>
+          </div>
+
+          <a href="https://github.com/jaredpeterson845-eng" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-4 py-3 rounded-xl bg-fbcanvas hover:bg-gray-200 border border-fbborder transition self-start md:self-auto shrink-0">
+            <svg class="w-5 h-5 text-fbink" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+            </svg>
+            <div>
+              <p class="text-[11px] font-semibold text-fbblue">GitHub Profile</p>
+              <p class="text-xs sm:text-sm font-bold text-fbink">@jaredpeterson845-eng <span id="ghRepoCount" class="font-normal text-fbmuted"></span></p>
+            </div>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Project 1: C Programming Calculator (Completed) -->
+          <div class="fb-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-completedbg text-completedtext border border-completedborder">
+                  ✓ Completed
+                </span>
+                <span class="text-xs font-mono text-fbmuted">C Language</span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-bold text-fbink mb-2">C Programming Calculator</h2>
+              <p class="text-fbmuted text-sm leading-relaxed mb-4">
+                A command-line arithmetic and scientific calculator engineered in C. Supports addition, subtraction, multiplication, division, modulus, and input validation using modular functions and switch-case logic.
+              </p>
+            </div>
+            <div class="pt-3.5 border-t border-fbborder flex items-center justify-between">
+              <div class="flex gap-1.5">
+                <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-fbcanvas text-fbink border border-fbborder">C</span>
+                <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-fbcanvas text-fbink border border-fbborder">CLI</span>
+              </div>
+              <a href="https://github.com/jaredpeterson845-eng" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-fbblue hover:underline">
+                View on GitHub ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Project 2: Personal Portfolio (Completed) -->
+          <div class="fb-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-completedbg text-completedtext border border-completedborder">
+                  ✓ Completed
+                </span>
+                <span class="text-xs font-mono text-fbmuted">Web Development</span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-bold text-fbink mb-2">Personal Portfolio Website</h2>
+              <p class="text-fbmuted text-sm leading-relaxed mb-4">
+                A responsive multi-page personal developer portfolio showcasing my background, technical skills, completed projects, and direct contact channels with mobile-first layout and smooth navigation.
+              </p>
+            </div>
+            <div class="pt-3.5 border-t border-fbborder flex items-center justify-between">
+              <div class="flex gap-1.5">
+                <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-fbcanvas text-fbink border border-fbborder">HTML5</span>
+                <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-fbcanvas text-fbink border border-fbborder">CSS3</span>
+                <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-fbcanvas text-fbink border border-fbborder">JS</span>
+              </div>
+              <a href="https://github.com/jaredpeterson845-eng" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-fbblue hover:underline">
+                View on GitHub ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Project 3: E-Commerce Platform (Planned) -->
+          <div class="fb-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-fbsoft text-fbblue border border-blue-200">
+                  Planned
+                </span>
+                <span class="text-xs font-mono text-fbmuted">Full-Stack Web</span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-bold text-fbink mb-2">E-Commerce Web Application</h2>
+              <p class="text-fbmuted text-sm leading-relaxed mb-4">
+                A full-featured online store designed to include product catalogs, shopping cart management, user authentication, order tracking, and mobile payment integration.
+              </p>
+            </div>
+            <div class="pt-3.5 border-t border-fbborder flex items-center justify-between">
+              <div class="flex gap-1.5">
+                <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-fbcanvas text-fbink border border-fbborder">JavaScript</span>
+                <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-fbcanvas text-fbink border border-fbborder">Python</span>
+              </div>
+              <span class="text-xs font-semibold text-fbmuted">In Roadmap</span>
+            </div>
+          </div>
+
+          <!-- Project 4: University Management System (Planned) -->
+          <div class="fb-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-fbsoft text-fbblue border border-blue-200">
+                  Planned
+                </span>
+                <span class="text-xs font-mono text-fbmuted">Enterprise System</span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-bold text-fbink mb-2">University Management System</h2>
+              <p class="text-fbmuted text-sm leading-relaxed mb-4">
+                A comprehensive campus portal for managing student registrations, course enrollments, exam results, lecturer schedules, and administrative records in a centralized database.
+              </p>
+            </div>
+            <div class="pt-3.5 border-t border-fbborder flex items-center justify-between">
+              <div class="flex gap-1.5">
+                <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-fbcanvas text-fbink border border-fbborder">Python</span>
+                <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-fbcanvas text-fbink border border-fbborder">Database</span>
+              </div>
+              <span class="text-xs font-semibold text-fbmuted">In Roadmap</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 5: CONTACT
+    ========================================================== -->
+    <section id="page-contact" class="page-section">
+      <div class="max-w-5xl mx-auto">
+        <div class="fb-card rounded-2xl p-5 sm:p-8 mb-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-fbblue mb-1">Let's Connect</p>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-fbink mb-2">Get In Touch</h1>
+          <p class="text-fbmuted text-sm sm:text-base leading-relaxed">
+            Have a project idea, collaboration opportunity, or question about my work? Reach out through any of the channels below.<br />
+            I am always open to connecting with fellow developers, mentors, and potential clients.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Contact Details List (Email, WhatsApp, Phone, GitHub, LinkedIn, Location) -->
+          <div class="lg:col-span-5 space-y-3">
+
+            <!-- Email -->
+            <div class="fb-card rounded-xl p-4 flex items-center justify-between gap-3">
+              <a href="mailto:jaredpeterson845@gmail.com" class="flex items-center gap-3 min-w-0 group">
+                <div class="w-10 h-10 rounded-full bg-fbsoft text-fbblue flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-fbmuted">Email</p>
+                  <p class="text-sm font-bold text-fbink truncate group-hover:text-fbblue transition">jaredpeterson845@gmail.com</p>
+                </div>
+              </a>
+              <button type="button" onclick="copyText('jaredpeterson845@gmail.com', this)" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-fbcanvas hover:bg-gray-200 border border-fbborder text-fbink shrink-0 cursor-pointer">
+                Copy
+              </button>
+            </div>
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/254714554041" target="_blank" rel="noopener noreferrer" class="fb-card rounded-xl p-4 hover:border-fbblue flex items-center gap-3 transition group">
+              <div class="w-10 h-10 rounded-full bg-fbsoft text-fbblue flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                  <path d="M12 2C6.486 2 2 6.486 2 12c0 1.849.506 3.581 1.385 5.069L2 22l5.083-1.334A9.936 9.936 0 0012 22c5.514 0 10-4.486 10-10S17.514 2 12 2zm0 18.182c-1.644 0-3.175-.487-4.462-1.321l-.32-.207-3.016.791.805-2.94-.226-.343A8.145 8.145 0 013.818 12c0-4.511 3.671-8.182 8.182-8.182s8.182 3.671 8.182 8.182-3.671 8.182-8.182 8.182z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-fbmuted">WhatsApp</p>
+                <p class="text-sm font-bold text-fbink group-hover:text-fbblue transition">0714554041</p>
+              </div>
+            </a>
+
+            <!-- Phone -->
+            <a href="tel:0714554041" class="fb-card rounded-xl p-4 hover:border-fbblue flex items-center gap-3 transition group">
+              <div class="w-10 h-10 rounded-full bg-fbsoft text-fbblue flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-fbmuted">Phone</p>
+                <p class="text-sm font-bold text-fbink group-hover:text-fbblue transition">0714554041</p>
+              </div>
+            </a>
+
+            <!-- GitHub -->
+            <a href="https://github.com/jaredpeterson845-eng" target="_blank" rel="noopener noreferrer" class="fb-card rounded-xl p-4 hover:border-fbblue flex items-center gap-3 transition group">
+              <div class="w-10 h-10 rounded-full bg-fbsoft text-fbblue flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-fbmuted">GitHub</p>
+                <p class="text-sm font-bold text-fbink truncate group-hover:text-fbblue transition">github.com/jaredpeterson845-eng</p>
+              </div>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/peterson-jared-040182452" target="_blank" rel="noopener noreferrer" class="fb-card rounded-xl p-4 hover:border-fbblue flex items-center gap-3 transition group">
+              <div class="w-10 h-10 rounded-full bg-fbsoft text-fbblue flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-fbmuted">LinkedIn</p>
+                <p class="text-sm font-bold text-fbink truncate group-hover:text-fbblue transition">linkedin.com/in/peterson-jared-040182452</p>
+              </div>
+            </a>
+
+            <!-- Location -->
+            <div class="fb-card rounded-xl p-4 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-fbsoft text-fbblue flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-fbmuted">Location</p>
+                <p class="text-sm font-bold text-fbink">Kenya</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Working Messaging Form -->
+          <div class="lg:col-span-7 fb-card rounded-2xl p-5 sm:p-7">
+            <h2 class="text-xl font-bold text-fbink mb-1">Send Me a Message</h2>
+            <p class="text-sm text-fbmuted mb-5">Your message can be sent directly through your email app or WhatsApp.</p>
+
+            <form id="contactForm" onsubmit="handleMessageSubmit(event)" novalidate class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="senderName" class="block text-xs font-semibold text-fbink mb-1.5">Your Name *</label>
+                  <input id="senderName" type="text" placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-lg bg-fbcanvas border border-fbborder text-fbink placeholder-fbmuted text-sm focus:outline-none focus:bg-white focus:border-fbblue transition" />
+                </div>
+                <div>
+                  <label for="senderEmail" class="block text-xs font-semibold text-fbink mb-1.5">Your Email *</label>
+                  <input id="senderEmail" type="email" placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-lg bg-fbcanvas border border-fbborder text-fbink placeholder-fbmuted text-sm focus:outline-none focus:bg-white focus:border-fbblue transition" />
+                </div>
+              </div>
+
+              <div>
+                <label for="messageSubject" class="block text-xs font-semibold text-fbink mb-1.5">Subject *</label>
+                <input id="messageSubject" type="text" placeholder="Project inquiry, collaboration, or message" class="w-full px-3.5 py-2.5 rounded-lg bg-fbcanvas border border-fbborder text-fbink placeholder-fbmuted text-sm focus:outline-none focus:bg-white focus:border-fbblue transition" />
+              </div>
+
+              <div>
+                <label for="messageBody" class="block text-xs font-semibold text-fbink mb-1.5">Message *</label>
+                <textarea id="messageBody" rows="4" placeholder="Write your message here..." class="w-full px-3.5 py-2.5 rounded-lg bg-fbcanvas border border-fbborder text-fbink placeholder-fbmuted text-sm focus:outline-none focus:bg-white focus:border-fbblue transition resize-none"></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                <button type="submit" class="w-full sm:w-auto px-5 py-3 rounded-lg bg-fbblue hover:bg-fbbluehover text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+                  Send via Email
+                </button>
+                <button type="button" onclick="sendViaWhatsApp()" class="w-full sm:w-auto px-5 py-3 rounded-lg bg-fbsoft hover:bg-blue-100 text-fbblue font-semibold text-sm transition cursor-pointer">
+                  Send via WhatsApp
+                </button>
+                <button type="button" onclick="resetContactForm()" class="w-full sm:w-auto px-4 py-3 rounded-lg bg-fbcanvas hover:bg-gray-200 border border-fbborder text-fbink font-semibold text-sm transition cursor-pointer">
+                  Clear
+                </button>
+              </div>
+
+              <!-- Status / Confirmation Banner -->
+              <div id="formFeedback" class="hidden mt-3 p-3.5 rounded-xl text-sm font-medium"></div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BACK TO TOP BUTTON (Arrow Alone, Visible on All Pages) -->
+  <button
+    id="backToTopBtn"
+    onclick="scrollToTop()"
+    aria-label="Back to top"
+    title="Back to top"
+    class="fixed bottom-5 right-5 z-30 w-11 h-11 rounded-full bg-fbblue hover:bg-fbbluehover text-white shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition cursor-pointer"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- FOOTER (LinkedIn and GitHub) -->
+  <footer class="border-t border-fbborder bg-white py-5 px-4 sm:px-8 mt-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-xs sm:text-sm text-fbmuted text-center sm:text-left">
+        &copy; <span id="currentYear"></span> <span class="text-fbink font-bold">Peterson</span>. All rights reserved.
+      </p>
+
+      <div class="flex items-center gap-3">
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/peterson-jared-040182452" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-fbcanvas hover:bg-fbsoft text-fbink hover:text-fbblue border border-fbborder text-xs sm:text-sm font-semibold transition">
+          <svg class="w-4 h-4 text-fbblue" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <!-- GitHub -->
+        <a href="https://github.com/jaredpeterson845-eng" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-fbcanvas hover:bg-fbsoft text-fbink hover:text-fbblue border border-fbborder text-xs sm:text-sm font-semibold transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    function navigateTo(pageId) {
+      const validPages = ['home', 'about', 'skills', 'projects', 'contact'];
+      if (!validPages.includes(pageId)) pageId = 'home';
+
+      document.querySelectorAll('.page-section').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      const targetSection = document.getElementById('page-' + pageId);
+      if (targetSection) {
+        targetSection.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        if (link.dataset.nav === pageId) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+
+      document.querySelectorAll('.drawer-link').forEach(btn => {
+        if (btn.dataset.drawerNav === pageId) {
+          btn.className = 'drawer-link flex items-center justify-between w-full px-4 py-3 rounded-lg text-left font-semibold text-sm text-fbblue bg-fbsoft transition cursor-pointer';
+        } else {
+          btn.className = 'drawer-link flex items-center justify-between w-full px-4 py-3 rounded-lg text-left font-semibold text-sm text-fbink hover:bg-fbcanvas transition cursor-pointer';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMenu(open) {
+      const overlay = document.getElementById('mobileMenuOverlay');
+      const backdrop = document.getElementById('mobileBackdrop');
+      const drawer = document.getElementById('mobileDrawer');
+
+      if (open) {
+        overlay.classList.remove('hidden');
+        overlay.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(() => {
+          backdrop.classList.remove('opacity-0');
+          drawer.classList.remove('translate-x-full');
+        });
+      } else {
+        backdrop.classList.add('opacity-0');
+        drawer.classList.add('translate-x-full');
+        overlay.setAttribute('aria-hidden', 'true');
+        setTimeout(() => {
+          overlay.classList.add('hidden');
+        }, 280);
+      }
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const preview = document.getElementById('profilePreview');
+        const fallback = document.getElementById('photoFallback');
+        preview.src = e.target.result;
+        preview.style.display = 'block';
+        if (fallback) fallback.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function showFeedback(type, html) {
+      const box = document.getElementById('formFeedback');
+      box.classList.remove('hidden', 'bg-completedbg', 'text-completedtext', 'border', 'border-completedborder', 'bg-red-50', 'text-red-700', 'border-red-200');
+      if (type === 'success') {
+        box.classList.add('bg-completedbg', 'text-completedtext', 'border', 'border-completedborder');
+      } else {
+        box.classList.add('bg-red-50', 'text-red-700', 'border', 'border-red-200');
+      }
+      box.innerHTML = html;
+    }
+
+    function validateContactFields() {
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const subject = document.getElementById('messageSubject').value.trim();
+      const message = document.getElementById('messageBody').value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!name) {
+        showFeedback('error', 'Please enter your name before sending.');
+        document.getElementById('senderName').focus();
+        return null;
+      }
+      if (!email || !emailPattern.test(email)) {
+        showFeedback('error', 'Please enter a valid email address.');
+        document.getElementById('senderEmail').focus();
+        return null;
+      }
+      if (!subject) {
+        showFeedback('error', 'Please add a subject for your message.');
+        document.getElementById('messageSubject').focus();
+        return null;
+      }
+      if (!message) {
+        showFeedback('error', 'Please type your message before sending.');
+        document.getElementById('messageBody').focus();
+        return null;
+      }
+      return { name, email, subject, message };
+    }
+
+    function handleMessageSubmit(event) {
+      event.preventDefault();
+      const data = validateContactFields();
+      if (!data) return;
+
+      const mailtoBody = `Name: ${data.name}\nEmail: ${data.email}\n\nMessage:\n${data.message}`;
+      const mailtoLink = `mailto:jaredpeterson845@gmail.com?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(mailtoBody)}`;
+
+      showFeedback(
+        'success',
+        `Ready to send to <strong>jaredpeterson845@gmail.com</strong>! If your mail app didn't open automatically, <a href="${mailtoLink}" class="underline font-bold">click here to open email</a>.`
+      );
+      window.location.href = mailtoLink;
+    }
+
+    function sendViaWhatsApp() {
+      const data = validateContactFields();
+      if (!data) return;
+
+      const text = `Hello Peterson, I'm ${data.name} (${data.email}).\nSubject: ${data.subject}\n\n${data.message}`;
+      const waUrl = `https://wa.me/254714554041?text=${encodeURIComponent(text)}`;
+      showFeedback(
+        'success',
+        `Opening WhatsApp for <strong>0714554041</strong> with your message to <strong>Peterson</strong>.`
+      );
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function resetContactForm() {
+      document.getElementById('contactForm').reset();
+      const box = document.getElementById('formFeedback');
+      box.classList.add('hidden');
+      box.innerHTML = '';
+    }
+
+    function copyText(value, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).catch(() => {});
+      }
+      const original = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = original; }, 1600);
+    }
+
+    fetch('https://api.github.com/users/jaredpeterson845-eng')
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (data && typeof data.public_repos === 'number') {
+          const el = document.getElementById('ghRepoCount');
+          if (el) el.textContent = `(${data.public_repos} repos)`;
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
